@@ -18,6 +18,16 @@ Mit GitHub Pages ist das Spiel unter `https://bzjrdt2rzb-maker.github.io/nr6-sch
 - Nach 5 Schafen ist Feierabend. Jedes fertige Schaf landet an der „Wand des Ruhms“.
 - Auf den Kopf tippen lässt das Schaf blöken. Strg+Z macht den letzten Strich rückgängig.
 
+## Laden, Styling und Extras
+
+- **Laden:** Mit dem Trinkgeld kaufst du 7 neue Farben (darunter Gold und funkelndes Glitzer), einen Regenbogen-Pinsel und 15 Accessoires.
+- **Styling:** Hüte, Brillen, Schnurrbart, Clownsnase, Fliege, Kuhglocke und mehr. Jedes getragene Teil bringt +2 Münzen Stil-Bonus.
+- **Accessoire-Wünsche:** Manche Schafe wollen zur Frisur ein bestimmtes Teil. Tragen sie es, gibt es +10 Münzen.
+- **21 Frisurwünsche:** Einige erscheinen erst, wenn du die passende Farbe gekauft hast (Kuh, Sonnenuntergang, Goldschaf, Discokugel, Meereswelle).
+- **Wolf im Schafspelz:** Ab und zu schleicht sich ein Wolf ein. Wer genug Wolle abschert, entlarvt ihn und bekommt +25 Münzen Schweigegeld.
+- **Freies Styling:** Ohne Wunsch und ohne Bewertung gestalten und ein Foto an die Wand des Ruhms hängen.
+- Münzen, Gekauftes und die Fotowand werden im Browser gespeichert.
+
 ## Weitere Spiele
 
 Alle fertigen Spiele und Apps findest du in der
