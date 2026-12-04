@@ -26,7 +26,12 @@ Mit GitHub Pages ist das Spiel unter `https://bzjrdt2rzb-maker.github.io/nr6-sch
 - **21 Frisurwünsche:** Einige erscheinen erst, wenn du die passende Farbe gekauft hast (Kuh, Sonnenuntergang, Goldschaf, Discokugel, Meereswelle).
 - **Wolf im Schafspelz:** Ab und zu schleicht sich ein Wolf ein. Wer genug Wolle abschert, entlarvt ihn und bekommt +25 Münzen Schweigegeld.
 - **Freies Styling:** Ohne Wunsch und ohne Bewertung gestalten und ein Foto an die Wand des Ruhms hängen.
-- Münzen, Gekauftes und die Fotowand werden im Browser gespeichert.
+- **Lockenstab:** macht aus glatter Wolle Locken. Zwei Wünsche wollen ausdrücklich Locken.
+- **VIP-Kundschaft:** zahlt doppeltes Trinkgeld und leuchtet golden.
+- **Konfetti** ab 90 %.
+- **12 Erfolge** zum Freischalten, vom „Wolfsjäger“ bis zu „Huch!“ für 0 %.
+- **Ton-Schalter** oben rechts.
+- Münzen, Gekauftes, Erfolge und die Fotowand werden im Browser gespeichert.
 
 ## Weitere Spiele
 

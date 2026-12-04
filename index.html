@@ -43,8 +43,8 @@ h1{margin:0;font:400 clamp(26px,4vw,38px)/1.05 "Lilita One",sans-serif;backgroun
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#efe4d0;border-radius:14px;padding:4px;margin-bottom:12px}
 .tabs button{border:0;background:transparent;border-radius:10px;min-height:40px;font-weight:800;color:var(--mut)}
 .tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--line)}
-.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tool{display:grid;justify-items:center;gap:2px;padding:10px 4px;min-height:72px;border-radius:14px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tool{display:grid;justify-items:center;gap:2px;padding:10px 2px;min-height:72px;border-radius:14px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:13px}
 .tool svg{width:32px;height:32px}
 .tool[aria-pressed=true]{border-color:var(--ink);background:#fff3c9;box-shadow:0 3px 0 var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
@@ -89,6 +89,16 @@ h1{margin:0;font:400 clamp(26px,4vw,38px)/1.05 "Lilita One",sans-serif;backgroun
 .frames img{width:100%;display:block;border-radius:2px;background:var(--mint)}
 .frames figcaption{font-size:13px;font-weight:800;margin-top:4px}
 .empty{color:var(--mut)}
+button.stat{cursor:pointer;min-height:36px}
+#mute .off{display:none}#mute[aria-pressed=true] .off{display:inline}#mute[aria-pressed=true] .on{display:none}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ach{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 12px}
+.ach svg{width:44px;height:44px;flex:none}
+.ach b{display:block;font:400 16px/1.15 "Lilita One",sans-serif}
+.ach small{color:var(--mut);font-size:13px;line-height:1.3;display:block}
+.ach.off{opacity:.55}
+.ach.off svg{filter:grayscale(1)}
+.vip{display:inline-block;background:linear-gradient(#ffe58a,#f5b82e);border:2px solid #9a6a05;border-radius:999px;padding:0 10px;font:400 14px "Lilita One",sans-serif;color:#5a3d00;margin-left:6px;vertical-align:3px}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.wrap>.side{display:contents}.bubble{grid-row:1}.stage{grid-row:2}.panel{grid-row:3}}
 @media(prefers-reduced-motion:reduce){.card{animation:none}.btn,.toast{transition:none}}
 </style>
@@ -101,6 +111,9 @@ h1{margin:0;font:400 clamp(26px,4vw,38px)/1.05 "Lilita One",sans-serif;backgroun
 <symbol id="t-clip" viewBox="0 0 32 32"><rect x="9" y="10" width="14" height="20" rx="5" fill="#3d4a5c"/><rect x="11" y="12" width="4" height="16" rx="2" fill="#5d6c82"/><rect x="7" y="3" width="18" height="8" rx="2" fill="#c9d1db" stroke="#3d4a5c" stroke-width="1.5"/><path d="M9 3v-1M12 3v-1M15 3v-1M18 3v-1M21 3v-1M24 3v-1" stroke="#3d4a5c" stroke-width="1.5"/><circle cx="16" cy="20" r="2" fill="#7ee08a"/></symbol>
 <symbol id="t-wool" viewBox="0 0 32 32"><path d="M4 14h14l4-4h4v12h-4l-4-4H4z" fill="#ff8fb8" stroke="#2b1d14" stroke-width="1.5" stroke-linejoin="round"/><rect x="8" y="18" width="6" height="11" rx="2" fill="#2b1d14"/><circle cx="27" cy="8" r="3" fill="#fff" stroke="#bbb"/><circle cx="29" cy="14" r="2.5" fill="#fff" stroke="#bbb"/><circle cx="27" cy="21" r="3" fill="#fff" stroke="#bbb"/></symbol>
 <symbol id="t-dye" viewBox="0 0 32 32"><path d="M20 3l9 9-11 11-9-9z" fill="#b58cff" stroke="#2b1d14" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 14l9 9-4 4c-2 2-7 3-10 2 1-3 0-8 2-10z" fill="#c89a62" stroke="#2b1d14" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 27c2-1 3-3 3-5" stroke="#ff8fb8" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="t-curl" viewBox="0 0 32 32"><rect x="3" y="20" width="11" height="8" rx="3" fill="#e2463b" stroke="#2b1d14" stroke-width="1.5"/><rect x="13" y="22" width="16" height="4" rx="2" fill="#c9d1db" stroke="#2b1d14" stroke-width="1.5"/><path d="M14 13c0-4 5-4 5 0s5 4 5 0 5-4 5 0" fill="none" stroke="#ff8fb8" stroke-width="2.5" stroke-linecap="round"/><path d="M12 6c0-3 4-3 4 0s4 3 4 0" fill="none" stroke="#6ec3ff" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="medal" viewBox="0 0 44 44"><path d="M14 2h6l4 14h-6zM30 2h-6l-4 14h6z" fill="#e2463b"/><path d="M20 2h4l-1 14h-2z" fill="#fffaf0"/><circle cx="22" cy="28" r="13" fill="url(#gc)" stroke="#9a6a05" stroke-width="2"/><circle cx="22" cy="28" r="9" fill="none" stroke="#fff8" stroke-width="1.5"/><path d="M22 21l2 4.3 4.6.5-3.4 3.1 1 4.6-4.2-2.4-4.2 2.4 1-4.6-3.4-3.1 4.6-.5z" fill="#fff6c8" stroke="#9a6a05" stroke-width="1"/></symbol>
+<symbol id="snd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" class="on"/><path d="M17 9l5 6M22 9l-5 6" class="off"/></symbol>
 </defs></svg>
 <header>
   <h1>Salon Mähgnifique</h1>
@@ -108,6 +121,7 @@ h1{margin:0;font:400 clamp(26px,4vw,38px)/1.05 "Lilita One",sans-serif;backgroun
     <span class="stat" id="sDay">Tag 1 · Kundschaft 1/5</span>
     <span class="stat" title="Münzen"><svg><use href="#coin"/></svg><span id="sTips">0</span></span>
     <span class="stat" title="Durchschnitt"><svg style="fill:#f5b82e"><use href="#star"/></svg><span id="sStars">–</span></span>
+    <button class="stat" id="mute" aria-pressed="false" aria-label="Ton aus"><svg><use href="#snd"/></svg><span id="muteTxt">Ton an</span></button>
   </div>
 </header>
 <div class="wrap">
@@ -124,7 +138,8 @@ h1{margin:0;font:400 clamp(26px,4vw,38px)/1.05 "Lilita One",sans-serif;backgroun
       <div id="pTool">
         <div class="tools" id="tools">
           <button class="tool" data-t="clip" aria-pressed="true"><svg><use href="#t-clip"/></svg>Scheren</button>
-          <button class="tool" data-t="wool" aria-pressed="false"><svg><use href="#t-wool"/></svg>Wollföhn</button>
+          <button class="tool" data-t="wool" aria-pressed="false"><svg><use href="#t-wool"/></svg>Föhn</button>
+          <button class="tool" data-t="curl" aria-pressed="false"><svg><use href="#t-curl"/></svg>Locken</button>
           <button class="tool" data-t="dye" aria-pressed="false"><svg><use href="#t-dye"/></svg>Färben</button>
         </div>
         <div class="row" id="sizes"></div>
@@ -138,6 +153,7 @@ h1{margin:0;font:400 clamp(26px,4vw,38px)/1.05 "Lilita One",sans-serif;backgroun
   </div>
 </div>
 <section class="wall"><h2>Wand des Ruhms</h2><div class="frames" id="frames"><p class="empty">Noch leer. Jedes fertige Schaf bekommt hier ein Erinnerungsfoto.</p></div></section>
+<section class="wall"><h2 id="achH">Erfolge</h2><div class="achs" id="achs"></div></section>
 <div class="over" id="over"><div class="card" id="res"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -180,6 +196,8 @@ const WISH=[
  {n:'Sonnenuntergang',t:'Ein Sonnenuntergang: oben gelb, dann orange, unten rot. Sehr romantisch.',f:c=>c.v<-.33?4:c.v<.33?7:8,need:[8]},
  {n:'Goldschaf',t:'Ganz in Gold. Ich will glänzen. Wörtlich.',f:()=>13,need:[13]},
  {n:'Discokugel',t:'Glitzer überall, nur ein glatter Streifen in der Mitte. Heute ist Schaf-Disco!',f:c=>Math.abs(c.v)<.15?0:14,need:[14]},
+ {n:'Lockenpracht',t:'Einmal Dauerwelle, überall. Ich will aussehen wie meine Oma auf dem Hochzeitsfoto.',f:()=>17,curl:1},
+ {n:'Lockiges Herz',t:'Ein Herz aus Locken. Der Rest bleibt glatt, aber bitte romantisch.',f:c=>heart(c.px,c.py)?17:1,curl:1},
  {n:'Meereswelle',t:'Unten türkis wie das Meer, oben weiß wie Schaumkronen.',f:c=>c.py>Math.sin(c.px/30)*20?9:1,need:[9]}
 ];
 /* accessories: id -> [name, slot, price] */
@@ -188,6 +206,7 @@ const ITEMS={muetze:['Mütze','Kopf',0],brille:['Brille','Augen',0],fliege:['Fli
  blumen:['Blumenkranz','Kopf',25],glocke:['Kuhglocke','Hals',25],zylinder:['Zylinder','Kopf',30],monokel:['Monokel','Augen',30],herz:['Herzbrille','Augen',35],cowboy:['Cowboyhut','Kopf',40],
  perlen:['Perlenkette','Hals',45],einhorn:['Einhorn-Horn','Kopf',60],krone:['Krone','Kopf',80]};
 const SLOTS=['Kopf','Augen','Gesicht','Hals'];
+const VIPS=['Gräfin von Goldwolle','Filmstar Flauschi','Prof. Dr. Bäh','Lady Lockenpracht','Kapitän Kuschelbart'];
 const NAMES=['Frau Flausch','Baron von Bähbach','Mähdeleine','Rüdiger Rundlich','Kevin','Oma Wollrose','Lockenlotte','DJ Mähxx','Herr Knäuel','Prinzessin Plüsch','Bähnadette','Schorsch','Madame Mäh','Wolle Petry-Schaf','Flocke','Gräfin Kuschelwitz'];
 const FACES=['#3b3030','#6b4a35','#f1e3c8','#2a2a33'];
 const LINES=[[90,['Ich bin ein Meisterwerk! Ab jetzt lasse ich mich nur noch hier scheren.','Mäh-gnifique! Meine Herde wird vor Neid erblassen.','Das poste ich sofort. Sobald ich Daumen habe.']],
@@ -195,9 +214,9 @@ const LINES=[[90,['Ich bin ein Meisterwerk! Ab jetzt lasse ich mich nur noch hie
  [40,['Hmm. Mutig. Sehr mutig.','Ich sehe aus wie ein Kissen nach der Kissenschlacht.','Na gut, Wolle wächst ja nach. Oder?']],
  [0,['MÄÄÄH! Was hast du getan?!','Meine Mutter wird mich nicht wiedererkennen.','Ich wollte ein Kunstwerk und bekam einen Rasenmäher.']]];
 
-const fresh=()=>({coins:20,day:1,n:0,stars:[],used:[],items:['muetze','brille','fliege'],cols:[1,2,3,4,5,6,7],rb:false,gallery:[]});
+const fresh=()=>({coins:20,day:1,n:0,stars:[],used:[],items:['muetze','brille','fliege'],cols:[1,2,3,4,5,6,7],rb:false,gallery:[],ach:[],cnt:{done:0,free:0,bought:0},mute:false});
 let G=fresh();
-let cur,wool=new Uint8Array(N),hist=[],tool='clip',size=1,color=2,guide=false,mood='neutral',moodT=0,slide=0,slideT0=0,slideFrom=0,slideTo=0,busy=false,ptr={x:600,y:200,in:false,down:false},blink=0,dirty=true,free=false,panel='tool',shiny=[];
+let cur,wool=new Uint8Array(N),hist=[],tool='clip',size=1,color=2,guide=false,mood='neutral',moodT=0,slide=0,slideT0=0,slideFrom=0,slideTo=0,busy=false,ptr={x:600,y:200,in:false,down:false},blink=0,dirty=true,free=false,panel='tool',shiny=[],conf=[],hideCur=false;
 const SIZES=[14,24,38];
 const save=()=>{try{localStorage.setItem('maehgnifique',JSON.stringify(G))}catch(e){}};
 
@@ -210,9 +229,11 @@ const spr=COLS.map((c,i)=>{if(!c)return null;const s=document.createElement('can
  else{g.addColorStop(0,'#fff');g.addColorStop(.35,c[1]);g.addColorStop(1,shade(c[1],-.28))}
  x.fillStyle=g;x.beginPath();x.arc(32,32,30,0,7);x.fill();return s});
 
+const curlSpr=(()=>{const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d');x.lineCap='round';
+ const sp=(col,w,o)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();for(let a=0;a<4*Math.PI;a+=.2){const r=3+a*1.9;x.lineTo(32+o+Math.cos(a)*r,32+o+Math.sin(a)*r)}x.stroke()};sp('rgb(60 40 30/.45)',5,1.5);sp('rgb(255 255 255/.85)',2.2,-1);return s})();
 /* audio */
 let AC,buzz;
-const ac=()=>{try{AC=AC||new AudioContext();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
+const ac=()=>{if(G.mute)return null;try{AC=AC||new AudioContext();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
 function tone(f,d,type='triangle',v=.1,f2){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+d);g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}
 function maeh(p=1){const a=ac();if(!a)return;const t=a.currentTime,o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),f=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(260*p,t);o.frequency.linearRampToValueAtTime(300*p,t+.15);o.frequency.linearRampToValueAtTime(220*p,t+.75);
@@ -221,7 +242,7 @@ function maeh(p=1){const a=ac();if(!a)return;const t=a.currentTime,o=a.createOsc
  o.connect(f).connect(g).connect(a.destination);o.start(t);l.start(t);o.stop(t+.85);l.stop(t+.85)}
 function howl(){const a=ac();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(300,t);o.frequency.linearRampToValueAtTime(620,t+.5);o.frequency.linearRampToValueAtTime(560,t+1.1);o.frequency.linearRampToValueAtTime(380,t+1.5);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.2);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.7)}
 const kaching=()=>{tone(1320,.12,'square',.05);setTimeout(()=>tone(1760,.25,'triangle',.08),80)};
-function buzzOn(){const a=ac();if(!a||buzz)return;const o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type=tool==='clip'?'sawtooth':'triangle';o.frequency.value=tool==='clip'?92:tool==='wool'?180:420;f.type='lowpass';f.frequency.value=tool==='clip'?1400:700;g.gain.value=tool==='dye'?.02:.045;o.connect(f).connect(g).connect(a.destination);o.start();buzz={o,g}}
+function buzzOn(){const a=ac();if(!a||buzz)return;const o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type=tool==='clip'?'sawtooth':'triangle';o.frequency.value=tool==='clip'?92:tool==='wool'?180:tool==='curl'?260:420;f.type='lowpass';f.frequency.value=tool==='clip'?1400:700;g.gain.value=tool==='dye'?.02:.045;o.connect(f).connect(g).connect(a.destination);o.start();buzz={o,g}}
 function buzzOff(){if(buzz){try{buzz.g.gain.setTargetAtTime(0,AC.currentTime,.03);buzz.o.stop(AC.currentTime+.1)}catch(e){}buzz=null}}
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
 
@@ -242,11 +263,12 @@ function renderBody(x,st,wolf){
  const g=x.createRadialGradient(B.cx-60,B.cy-50,20,B.cx,B.cy,B.rx);if(wolf){g.addColorStop(0,'#a5a7b4');g.addColorStop(1,'#6e707e')}else{g.addColorStop(0,'#ffd9d2');g.addColorStop(1,'#eea39a')}x.fillStyle=g;x.beginPath();x.ellipse(B.cx,B.cy,B.rx-8,B.ry-8,0,0,7);x.fill();
  x.strokeStyle=wolf?'rgb(60 60 70/.4)':'rgb(190 100 95/.35)';x.lineWidth=2;for(let i=0;i<(wolf?24:5);i++){x.beginPath();if(wolf){const a=B.cx-150+(i%8)*42,b=B.cy-60+Math.floor(i/8)*50;x.moveTo(a,b);x.lineTo(a+8,b+14);x.moveTo(a+10,b);x.lineTo(a+18,b+14)}else x.arc(B.cx-80+i*40,B.cy+20,30,.3,1.2);x.stroke()}
  x.fillStyle='rgb(90 60 50/.22)';for(let i=0;i<N;i++){if(st(i)){const c=cells[i];x.beginPath();x.arc(c.x+2,c.y+3,c.r+1,0,7);x.fill()}}
- for(let i=0;i<N;i++){const s=st(i);if(s){const c=cells[i];x.drawImage(spr[s],c.x-c.r,c.y-c.r,c.r*2,c.r*2)}}}
+ for(let i=0;i<N;i++){const s=st(i);if(s){const c=cells[i];x.drawImage(spr[s&15],c.x-c.r,c.y-c.r,c.r*2,c.r*2);if(s&16)x.drawImage(curlSpr,c.x-c.r,c.y-c.r,c.r*2,c.r*2)}}}
 function renderPreview(){pc.setTransform(1,0,0,1,0,0);pc.clearRect(0,0,300,200);if(free)return;const s=300/(B.rx*2+40);pc.setTransform(s,0,0,s,-(B.cx-B.rx-20)*s,-(B.cy-B.ry-20)*s+(200-(B.ry*2+40)*s)/2);const f=cur.w.f;renderBody(pc,i=>f(cells[i]))}
+const match=(t,w)=>t&16?t===w:t===(w&15);
 function renderWool(){bx.setTransform(K,0,0,K,0,0);bx.clearRect(0,0,LW,LH);renderBody(bx,i=>wool[i],cur.wolf);
- shiny=[];for(let i=0;i<N;i++)if(SHINY.includes(wool[i]))shiny.push(i);
- if(guide&&!free){const f=cur.w.f;for(let i=0;i<N;i++){const t=f(cells[i]);if(t!==wool[i]){const c=cells[i];bx.fillStyle=t?COLS[t][1]:'rgb(40 30 20/.55)';bx.strokeStyle='#2b1d14';bx.lineWidth=1;bx.beginPath();bx.arc(c.x,c.y,3,0,7);bx.fill();if(t)bx.stroke()}}}dirty=false}
+ shiny=[];for(let i=0;i<N;i++)if(SHINY.includes(wool[i]&15))shiny.push(i);
+ if(guide&&!free){const f=cur.w.f;for(let i=0;i<N;i++){const t=f(cells[i]);if(!match(t,wool[i])){const c=cells[i];bx.fillStyle=t?COLS[t&15][1]:'rgb(40 30 20/.55)';bx.strokeStyle='#2b1d14';bx.lineWidth=1;bx.beginPath();bx.arc(c.x,c.y,3,0,7);bx.fill();if(t)bx.stroke()}}}dirty=false}
 
 /* accessories, drawn around the head centre (hx,hy) */
 function tri(g,a,b,c,col){g.fillStyle=col;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.closePath();g.fill()}
@@ -310,16 +332,18 @@ function frame(t){
  else{cx.fillStyle='#fbf7ef';cx.beginPath();cx.arc(668+x,262,10,0,7);cx.fill()}
  const by=RM?0:Math.sin(t/700)*1.5;cx.setTransform(1,0,0,1,x*K,by*K);cx.drawImage(body,0,0);cx.setTransform(K,0,0,K,0,0);
  if(shiny.length&&!RM){for(let k=0;k<7;k++){const i=shiny[(Math.floor(t/90)*7+k*131)%shiny.length],c=cells[i],a=Math.sin(t/120+k)*.5+.5,s=3+a*5;cx.fillStyle='rgb(255 255 255/'+a+')';cx.beginPath();cx.moveTo(c.x+x,c.y+by-s*1.6);cx.lineTo(c.x+x+s*.35,c.y+by-s*.35);cx.lineTo(c.x+x+s*1.6,c.y+by);cx.lineTo(c.x+x+s*.35,c.y+by+s*.35);cx.lineTo(c.x+x,c.y+by+s*1.6);cx.lineTo(c.x+x-s*.35,c.y+by+s*.35);cx.lineTo(c.x+x-s*1.6,c.y+by);cx.lineTo(c.x+x-s*.35,c.y+by-s*.35);cx.fill()}}
+ if(cur&&cur.vip){const a=.35+.2*Math.sin(t/300),g=cx.createRadialGradient(255+x,240,30,255+x,240,120);g.addColorStop(0,'rgb(255 220 120/'+a+')');g.addColorStop(1,'rgb(255 220 120/0)');cx.fillStyle=g;cx.fillRect(135+x,120,240,240)}
  if(cur)head(x,t);
- if(ptr.in&&!busy){const r=SIZES[size];cx.lineWidth=3;cx.strokeStyle='#2b1d14';cx.fillStyle=tool==='dye'?(color==='rb'?'rgb(255 255 255/.4)':COLS[color][1]+'88'):tool==='wool'?'rgb(255 255 255/.4)':'rgb(255 255 255/.15)';cx.beginPath();cx.arc(ptr.x,ptr.y,r,0,7);cx.fill();cx.stroke();cx.strokeStyle=color==='rb'&&tool==='dye'?'hsl('+(t/5%360)+' 90% 60%)':'#fff';cx.lineWidth=color==='rb'&&tool==='dye'?3:1.5;cx.beginPath();cx.arc(ptr.x,ptr.y,r-3,0,7);cx.stroke()}
+ if(conf.length){conf=conf.filter(p=>p.y<560);conf.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-5,-3,10,6);cx.restore()})}
+ if(ptr.in&&!busy&&!hideCur){const r=SIZES[size];cx.lineWidth=3;cx.strokeStyle='#2b1d14';cx.fillStyle=tool==='dye'?(color==='rb'?'rgb(255 255 255/.4)':COLS[color][1]+'88'):tool==='wool'||tool==='curl'?'rgb(255 255 255/.4)':'rgb(255 255 255/.15)';cx.beginPath();cx.arc(ptr.x,ptr.y,r,0,7);cx.fill();cx.stroke();cx.strokeStyle=color==='rb'&&tool==='dye'?'hsl('+(t/5%360)+' 90% 60%)':'#fff';cx.lineWidth=color==='rb'&&tool==='dye'?3:1.5;cx.beginPath();cx.arc(ptr.x,ptr.y,r-3,0,7);cx.stroke()}
  requestAnimationFrame(frame)}
 function resize(){const w=cv.clientWidth;if(!w)return;K=Math.min(devicePixelRatio||1,2)*w/LW;cv.width=body.width=bg.width=Math.round(LW*K);cv.height=body.height=bg.height=Math.round(LH*K);drawBg();dirty=true}
 const ro=new ResizeObserver(resize);ro.observe(cv);
 
 /* ---------- interaction ---------- */
 const RB=[8,7,4,5,3,6];
-function apply(){const r=SIZES[size];let ch=false;for(let i=0;i<N;i++){const c=cells[i];if(Math.hypot(c.x-ptr.x,c.y-ptr.y)>r)continue;const o=wool[i];if(tool==='clip')wool[i]=0;else if(tool==='wool'){if(!o)wool[i]=1}else if(o)wool[i]=color==='rb'?RB[Math.floor((c.x+c.y*.6)/22)%6]:color;if(wool[i]!==o)ch=true}
- if(ch){dirty=true;if(cur.wolf&&!cur.out){let b=0;for(let i=0;i<N;i++)if(!wool[i])b++;if(b/N>.4){cur.out=true;mood='shock';moodT=performance.now()+1600;howl();toast('Moment mal ... das ist ja ein Wolf im Schafspelz!')}}}}
+function apply(){const r=SIZES[size];let ch=false;for(let i=0;i<N;i++){const c=cells[i];if(Math.hypot(c.x-ptr.x,c.y-ptr.y)>r)continue;const o=wool[i];if(tool==='clip')wool[i]=0;else if(tool==='wool'){if(!o)wool[i]=1}else if(tool==='curl'){if(o)wool[i]=o|16}else if(o)wool[i]=(o&16)|(color==='rb'?RB[Math.floor((c.x+c.y*.6)/22)%6]:color);if(wool[i]!==o)ch=true}
+ if(ch){dirty=true;if(cur.wolf&&!cur.out){let b=0;for(let i=0;i<N;i++)if(!wool[i])b++;if(b/N>.4){cur.out=true;mood='shock';moodT=performance.now()+1600;howl();toast('Moment mal ... das ist ja ein Wolf im Schafspelz!');check({wolf:1})}}}}
 const pos=e=>{const r=cv.getBoundingClientRect();ptr.x=(e.clientX-r.left)/r.width*LW;ptr.y=(e.clientY-r.top)/r.height*LH};
 cv.addEventListener('pointerdown',e=>{pos(e);ptr.in=true;if(busy)return;if(Math.hypot(ptr.x-255,ptr.y-240)<60){if(cur.wolf&&cur.out)howl();else maeh(cur.p*(.9+Math.random()*.3));mood='shock';moodT=performance.now()+700;return}
  cv.setPointerCapture(e.pointerId);hist.push(wool.slice());if(hist.length>30)hist.shift();ptr.down=true;mood=tool==='clip'?'nervous':'neutral';buzzOn();apply()});
@@ -329,15 +353,17 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.a
 const undo=()=>{if(hist.length&&!busy){wool=hist.pop();dirty=true;tone(500,.08,'sine',.08,300)}};
 $('#undo').onclick=undo;addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo()}});
 $('#guide').onchange=e=>{guide=e.target.checked;dirty=true};
-$('#tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;tool=b.dataset.t;tone(tool==='clip'?300:tool==='wool'?500:700,.08);ui()};
+$('#tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;tool=b.dataset.t;tone(tool==='clip'?300:tool==='wool'?500:tool==='curl'?600:700,.08);ui()};
+$('#mute').onclick=()=>{G.mute=!G.mute;if(G.mute)buzzOff();save();muteUi();if(!G.mute)tone(880,.1)};
+const muteUi=()=>{$('#mute').setAttribute('aria-pressed',G.mute);$('#mute').setAttribute('aria-label',G.mute?'Ton an':'Ton aus');$('#muteTxt').textContent=G.mute?'Ton aus':'Ton an'};
 $('#sizes').onclick=e=>{const b=e.target.closest('button');if(b){size=+b.dataset.s;ui()}};
 $('#cols').onclick=e=>{const b=e.target.closest('button');if(b){color=b.dataset.c==='rb'?'rb':+b.dataset.c;tool='dye';tone(800,.06);ui()}};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;panel=b.dataset.p;tone(600,.05);ui()};
 $('#pStyle').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const id=b.dataset.i,sl=ITEMS[id][1];cur.wear[sl]=cur.wear[sl]===id?null:id;tone(cur.wear[sl]?880:440,.08);if(cur.wear[sl]&&Math.random()<.5){maeh(cur.p*1.1);mood='happy';moodT=performance.now()+800}askUi();ui()};
 $('#pShop').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.i,c=b.dataset.c;
- if(id){const p=ITEMS[id][2];if(G.coins<p)return;G.coins-=p;G.items.push(id);kaching();toast(ITEMS[id][0]+' gekauft! Zu finden unter Styling.')}
- else if(c){const p=c==='rb'?60:COLS[+c][2];if(G.coins<p)return;G.coins-=p;if(c==='rb')G.rb=true;else G.cols.push(+c);kaching();toast((c==='rb'?'Regenbogen-Pinsel':COLS[+c][0])+' gekauft! Zu finden unter Werkzeug.')}
- save();hudUp();ui()};
+ if(id){const p=ITEMS[id][2];if(G.coins<p)return;G.coins-=p;G.items.push(id);G.cnt.bought++;kaching();toast(ITEMS[id][0]+' gekauft! Zu finden unter Styling.')}
+ else if(c){const p=c==='rb'?60:COLS[+c][2];if(G.coins<p)return;G.coins-=p;G.cnt.bought++;if(c==='rb')G.rb=true;else G.cols.push(+c);kaching();toast((c==='rb'?'Regenbogen-Pinsel':COLS[+c][0])+' gekauft! Zu finden unter Werkzeug.')}
+ save();hudUp();ui();check({})};
 function ui(){document.querySelectorAll('#tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool));
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===panel));
  $('#pTool').hidden=panel!=='tool';$('#pStyle').hidden=panel!=='style';$('#pShop').hidden=panel!=='shop';
@@ -351,46 +377,64 @@ function ui(){document.querySelectorAll('#tools button').forEach(b=>b.setAttribu
 function askUi(){const a=$('#ask');if(free||!cur.ask){a.hidden=true;return}a.hidden=false;const id=cur.ask,ok=Object.values(cur.wear).includes(id);a.className='ask'+(ok?' ok':'');
  a.innerHTML='<canvas width="104" height="104" data-ic="'+id+'"></canvas><span>Dazu bitte: '+ITEMS[id][0]+(ok?' (an!)':G.items.includes(id)?' (unter Styling)':' (gibt es im Laden)')+'</span>';itemIcons()}
 
-function score(){const f=cur.w.f;let a=[0,0],b=[0,0],bare=0;for(let i=0;i<N;i++){const t=f(cells[i]),ok=t===wool[i];if(!wool[i])bare++;if(t===1){b[1]++;if(ok)b[0]++}else{a[1]++;if(ok)a[0]++}}
+function score(){const f=cur.w.f;let a=[0,0],b=[0,0],bare=0;for(let i=0;i<N;i++){const t=f(cells[i]),ok=match(t,wool[i]);if(!wool[i])bare++;if(t===1){b[1]++;if(ok)b[0]++}else{a[1]++;if(ok)a[0]++}}
  const sa=a[1]?a[0]/a[1]:1,sb=b[1]?b[0]/b[1]:1;return {s:Math.round(100*(a[1]&&b[1]?.6*sa+.4*sb:a[1]?sa:sb)),bare:bare/N}}
 const starSvg=n=>[1,2,3,4,5].map(i=>'<svg style="fill:'+(i<=n?'#f5b82e':'#e3d6c2')+'"><use href="#star"/></svg>').join('');
 $('#done').onclick=()=>{if(busy)return;up();
- if(free){snap('Freies Styling','Kunstwerk');kaching();mood='happy';moodT=performance.now()+1200;maeh(cur.p*1.15);toast('Foto gemacht! Es hängt jetzt an der Wand des Ruhms.');return}
+ if(free){G.cnt.free++;snap('Freies Styling','Kunstwerk');kaching();mood='happy';moodT=performance.now()+1200;maeh(cur.p*1.15);toast('Foto gemacht! Es hängt jetzt an der Wand des Ruhms.');return}
  busy=true;const r=score(),s=r.s,st=s>=90?5:s>=75?4:s>=55?3:s>=35?2:1;
- let tip=Math.round(s*s/400)+(s>=90?10:0);if(guide)tip=Math.ceil(tip/2);
+ let tip=Math.round(s*s/400)+(s>=90?10:0);if(cur.vip)tip*=2;if(guide)tip=Math.ceil(tip/2);
  const worn=Object.values(cur.wear).filter(Boolean),style=worn.length*2,askOk=cur.ask&&worn.includes(cur.ask),askB=askOk?10:0,wolfB=cur.wolf&&cur.out?25:0;
  let q=LINES.find(l=>s>=l[0])[1];q=q[Math.floor(Math.random()*q.length)];
  if(r.bare>.9&&!['Glatze','Punk','Gelbe Sonne'].includes(cur.w.n))q='Ich wollte nicht nackt nach Hause gehen! Mir ist kalt.';
  if(cur.ask&&!askOk&&s>=55)q='Schön, aber wo ist mein'+(/e$/.test(ITEMS[cur.ask][0])?'e ':' ')+ITEMS[cur.ask][0]+'?';
  if(wolfB)q='Erwischt! Ich wollte doch nur mal sehen, wo die Schafe so hingehen. Hier, Schweigegeld.';
  const total=tip+style+askB+wolfB;mood=s>=55||wolfB?'happy':'shock';G.coins+=total;G.stars.push(st);G.stars=G.stars.slice(-60);
+ if(s>=90&&!RM){for(let i=0;i<140;i++)conf.push({x:300+Math.random()*340,y:120+Math.random()*60,vx:(Math.random()-.5)*7,vy:-4-Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*.4,c:['#ff8fb8','#ffd84d','#6ec3ff','#8fe388','#b58cff','#ff9f5a','#e2463b'][i%7]})}
  if(s>=55){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.2),i*90))}else{tone(300,.5,'sawtooth',.08,120)}
  setTimeout(()=>wolfB?howl():maeh(cur.p*(s>=55?1.15:.8)),300);
- snap(cur.w.n,s+' %');save();
- $('#res').innerHTML='<div style="font-weight:800;color:var(--mut)">'+cur.name+' schaut in den Spiegel</div><div class="big">'+s+' %</div><div class="stars">'+starSvg(st)+'</div><div class="quote">„'+q+'“</div><div class="tip">Trinkgeld: '+tip+(guide?' (Schablone: halbiert)':'')+(style?'<br>Stil-Bonus: +'+style:'')+(askB?'<br>Wunsch-Accessoire: +'+askB:'')+(wolfB?'<br>Wolf entlarvt: +'+wolfB:'')+'<br>Zusammen: '+total+' Münzen</div><button class="btn" id="next">'+(G.n>=5?'Feierabend!':'Nächste Kundschaft')+'</button>';
+ G.cnt.done++;snap(cur.w.n,s+' %');save();
+ check({s,worn:worn.length});
+ $('#res').innerHTML='<div style="font-weight:800;color:var(--mut)">'+cur.name+' schaut in den Spiegel</div><div class="big">'+s+' %</div><div class="stars">'+starSvg(st)+'</div><div class="quote">„'+q+'“</div><div class="tip">Trinkgeld: '+tip+(cur.vip?' (VIP: doppelt)':'')+(guide?' (Schablone: halbiert)':'')+(style?'<br>Stil-Bonus: +'+style:'')+(askB?'<br>Wunsch-Accessoire: +'+askB:'')+(wolfB?'<br>Wolf entlarvt: +'+wolfB:'')+'<br>Zusammen: '+total+' Münzen</div><button class="btn" id="next">'+(G.n>=5?'Feierabend!':'Nächste Kundschaft')+'</button>';
  $('#over').classList.add('on');$('#next').focus();hudUp()};
 $('#res').addEventListener('click',e=>{if(e.target.id==='next'){$('#over').classList.remove('on');slideFrom=0;slideTo=-900;slideT0=performance.now()}
- if(e.target.id==='nday'){G.day++;G.n=0;G.used=[];save();$('#over').classList.remove('on');nextSheep()}});
+ if(e.target.id==='nday'){G.day++;G.n=0;G.used=[];check({});$('#over').classList.remove('on');nextSheep()}});
 $('#mode').onclick=()=>{if(busy)return;free=!free;tone(700,.08);if(free){cur.w=null;cur.ask=null;cur.wolf=false;wool.fill(1);hist=[];dirty=true}else{G.n=Math.max(0,G.n-1)}
  if(free)bubble();else{slideFrom=0;slideTo=-900;slideT0=performance.now();busy=true}};
-function snap(w,s){const t=document.createElement('canvas');t.width=340;t.height=240;const x=t.getContext('2d'),k=cv.width/LW;x.drawImage(cv,150*k,90*k,540*k,380*k,0,0,340,240);
- G.gallery.unshift({img:t.toDataURL('image/jpeg',.75),name:cur.name,w,s});G.gallery=G.gallery.slice(0,10);save();wall()}
+function snap(w,s){hideCur=true;const nm=cur.name;requestAnimationFrame(()=>requestAnimationFrame(()=>{snapNow(w,s,nm);hideCur=false}))}
+function snapNow(w,s,nm){const t=document.createElement('canvas');t.width=340;t.height=240;const x=t.getContext('2d'),k=cv.width/LW;x.drawImage(cv,150*k,90*k,540*k,380*k,0,0,340,240);
+ G.gallery.unshift({img:t.toDataURL('image/jpeg',.75),name:nm,w,s});G.gallery=G.gallery.slice(0,10);save();wall()}
 function wall(){if(!G.gallery.length)return;$('#frames').innerHTML=G.gallery.map(g=>'<figure><img src="'+g.img+'" alt=""><figcaption></figcaption></figure>').join('');
  document.querySelectorAll('#frames figure').forEach((f,i)=>{const g=G.gallery[i];f.querySelector('img').alt=g.name+' mit Frisur '+g.w;f.querySelector('figcaption').textContent=g.name+' · '+g.w+' · '+g.s})}
 function hudUp(){$('#sDay').textContent=free?'Freies Styling':'Tag '+G.day+' · Kundschaft '+Math.min(G.n,5)+'/5';$('#sTips').textContent=G.coins;$('#sStars').textContent=G.stars.length?(G.stars.reduce((a,b)=>a+b,0)/G.stars.length).toFixed(1).replace('.',','):'–'}
-function bubble(){$('#who').textContent=free?'Freies Styling':cur.name;$('#wish').textContent=free?'Kein Wunsch, kein Druck. Mach, was du willst! Mit „Foto!“ kommt dein Kunstwerk an die Wand des Ruhms.':cur.w.t;
+function bubble(){$('#who').textContent=free?'Freies Styling':cur.name;if(!free&&cur.vip)$('#who').insertAdjacentHTML('beforeend','<span class="vip">VIP · doppeltes Trinkgeld</span>');$('#wish').textContent=free?'Kein Wunsch, kein Druck. Mach, was du willst! Mit „Foto!“ kommt dein Kunstwerk an die Wand des Ruhms.':cur.w.t;
  $('#prevBox').hidden=free;$('#mode').textContent=free?'Zurück zur Kundschaft':'Freies Styling ausprobieren';$('#done').textContent=free?'Foto!':'Fertig!';renderPreview();askUi();hudUp();ui()}
 function nextSheep(){
  if(!free&&G.n>=5){const day=G.stars.slice(-5),avg=day.reduce((a,b)=>a+b,0)/day.length;$('#res').innerHTML='<div class="big">Feierabend!</div><div class="stars">'+starSvg(Math.round(avg))+'</div><div class="quote">Tag '+G.day+' geschafft. Fünf Schafe, '+(avg>=4?'eine Herde voller Fans.':avg>=3?'ein paar Lacher und kaum Tränen.':'ein paar sehr frische Rücken.')+'</div><div class="tip">Du hast jetzt '+G.coins+' Münzen. Schau doch mal im Laden vorbei!</div><button class="btn" id="nday">Neuer Tag</button>';$('#over').classList.add('on');slide=900;return}
  cur={name:NAMES[Math.floor(Math.random()*NAMES.length)],face:FACES[Math.floor(Math.random()*FACES.length)],p:.8+Math.random()*.5,wear:{},w:null,ask:null,wolf:false,out:false};
  if(!free){G.n++;const ok=WISH.map((w,i)=>i).filter(i=>!(WISH[i].need||[]).some(c=>!G.cols.includes(c)));let wi;do{wi=ok[Math.floor(Math.random()*ok.length)]}while(G.used.includes(wi)&&G.used.length<ok.length);G.used.push(wi);cur.w=WISH[wi];
   if(Math.random()<.45){const ks=Object.keys(ITEMS);cur.ask=ks[Math.floor(Math.random()*ks.length)]}
-  cur.wolf=(G.day>1||G.n>2)&&Math.random()<.14;if(cur.wolf)cur.name=['Herr Wolfgang','Schäfchen Isegrim','Wolfine','Ganz normales Schaf'][Math.floor(Math.random()*4)]}
+  cur.wolf=(G.day>1||G.n>2)&&Math.random()<.14;if(cur.wolf)cur.name=['Herr Wolfgang','Schäfchen Isegrim','Wolfine','Ganz normales Schaf'][Math.floor(Math.random()*4)];
+  else if(G.n>1&&Math.random()<.15){cur.vip=true;cur.name=VIPS[Math.floor(Math.random()*VIPS.length)]}}
  wool.fill(1);hist=[];mood='neutral';dirty=true;save();bubble();
  busy=true;slideFrom=900;slideTo=0;slideT0=performance.now()}
 
+const ACH=[['erstes','Erster Schnitt','Das erste Schaf frisiert.',(e)=>G.cnt.done>=1],
+ ['perfekt','Perfektionist','Eine Frisur mit 95 % oder mehr.',e=>e.s>=95],
+ ['wolf','Wolfsjäger','Einen Wolf im Schafspelz entlarvt.',e=>e.wolf],
+ ['vip','Promi-Frisör','Eine VIP-Kundschaft mit 75 % oder mehr.',e=>e.s>=75&&cur&&cur.vip],
+ ['mode','Modeikone','Ein Schaf mit 4 Accessoires frisiert.',e=>e.worn>=4],
+ ['shopper','Shopping-Schaf','5 Sachen im Laden gekauft.',()=>G.cnt.bought>=5],
+ ['bunt','Farbenrausch','Alle Farben gekauft.',()=>G.cols.length>=COLS.length-1],
+ ['reich','Wollmillionär','200 Münzen auf einmal besessen.',()=>G.coins>=200],
+ ['tag3','Dauerbrenner','Tag 3 erreicht.',()=>G.day>=3],
+ ['herde','Herdenliebling','25 Schafe frisiert.',()=>G.cnt.done>=25],
+ ['kunst','Künstler','3 Fotos im freien Styling gemacht.',()=>G.cnt.free>=3],
+ ['kahl','Huch!','Eine Frisur mit 0 %. Auch das will gelernt sein.',e=>e.s===0]];
+function check(e){ACH.forEach(([id,n,d,f])=>{if(!G.ach.includes(id)&&f(e)){G.ach.push(id);setTimeout(()=>{toast('Erfolg freigeschaltet: '+n);[784,988,1175,1568].forEach((q,i)=>setTimeout(()=>tone(q,.18,'square',.04),i*80))},900)}});save();achUi()}
+function achUi(){$('#achH').textContent='Erfolge ('+G.ach.length+' von '+ACH.length+')';$('#achs').innerHTML=ACH.map(([id,n,d])=>'<div class="ach'+(G.ach.includes(id)?'':' off')+'"><svg><use href="#medal"/></svg><div><b>'+n+'</b><small>'+d+'</small></div></div>').join('')}
 window.claude?.hot?.snapshot?.(()=>({G}));
-const startUp=d=>{let s=d&&d.G;if(!s){try{s=JSON.parse(localStorage.getItem('maehgnifique'))}catch(e){}}if(s&&s.items){G=Object.assign(fresh(),s);G.n=Math.max(0,G.n-1)}wall();nextSheep();requestAnimationFrame(frame)};
+const startUp=d=>{let s=d&&d.G;if(!s){try{s=JSON.parse(localStorage.getItem('maehgnifique'))}catch(e){}}if(s&&s.items){G=Object.assign(fresh(),s);G.cnt=Object.assign({done:0,free:0,bought:0},G.cnt);G.n=Math.max(0,G.n-1)}wall();muteUi();achUi();nextSheep();requestAnimationFrame(frame)};
 window.claude?.hot?.ready?window.claude.hot.ready(startUp):startUp(window.claude?.hot?.data??{});
 }
 </script>
