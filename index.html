@@ -21,6 +21,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #2a7fff;outline-offset:2px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(16px,3vw);background:repeating-linear-gradient(90deg,var(--red) 0 22px,var(--cream) 22px 44px);border-bottom:4px solid #9c2a22}
 h1{margin:0;font:400 clamp(26px,4vw,38px)/1.05 "Lilita One",sans-serif;background:var(--cream);padding:4px 16px;border-radius:12px;border:3px solid #9c2a22;box-shadow:0 3px 0 #9c2a22;color:#9c2a22}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px 6px 10px;border-radius:999px;background:var(--cream);border:2px solid #9c2a22;box-shadow:0 3px 0 #9c2a22;color:#9c2a22;font-weight:800;text-decoration:none;white-space:nowrap}
+.back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.back:hover{background:#fff}
+.back:active{transform:translateY(2px);box-shadow:0 1px 0 #9c2a22}
 .stat{display:flex;align-items:center;gap:6px;background:var(--cream);border:2px solid #9c2a22;border-radius:999px;padding:4px 14px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .stat svg{width:22px;height:22px}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
@@ -116,6 +120,7 @@ button.stat{cursor:pointer;min-height:36px}
 <symbol id="snd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" class="on"/><path d="M17 9l5 6M22 9l-5 6" class="off"/></symbol>
 </defs></svg>
 <header>
+  <a class="back" href="https://bzjrdt2rzb-maker.github.io/Nr5-spielesammlung/" title="Zurück zur Spielesammlung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Spielesammlung</a>
   <h1>Salon Mähgnifique</h1>
   <div class="stats">
     <span class="stat" id="sDay">Tag 1 · Kundschaft 1/5</span>
